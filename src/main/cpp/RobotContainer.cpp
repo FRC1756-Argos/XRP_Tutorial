@@ -18,6 +18,18 @@ RobotContainer::RobotContainer() {
 
 void RobotContainer::ConfigureBindings() {
   // Configure your trigger bindings here
+
+  // Set the default command for the drivetrain.
+  // This will run whenever no other command is running on the drivetrain.
+  m_drivetrain.SetDefaultCommand(frc2::RunCommand(
+      [this] {
+        // Drive with tank style
+        m_drivetrain.TankDrive(
+            -m_driverController.GetLeftY(),
+            -m_driverController.GetRightY());
+      },
+      {&m_drivetrain}));
+
   
 }
 
