@@ -24,9 +24,17 @@ void RobotContainer::ConfigureBindings() {
   m_drivetrain.SetDefaultCommand(frc2::RunCommand(
       [this] {
         // Drive with tank style
-        m_drivetrain.TankDrive(
-            -m_driverController.GetLeftY(),
-            -m_driverController.GetRightY());
+        // m_drivetrain.TankDrive(
+        //     -m_driverController.GetLeftY(),
+        //     -m_driverController.GetRightY());
+
+                // Define the buttons
+         bool forward = m_driverController.GetHID().GetYButton();
+         bool backward = m_driverController.GetHID().GetAButton();
+         bool left = m_driverController.GetHID().GetXButton();
+         bool right = m_driverController.GetHID().GetBButton();
+        // Drive with tank style
+         m_drivetrain.ButtonDrive(forward, backward, left, right);
       },
       {&m_drivetrain}));
 

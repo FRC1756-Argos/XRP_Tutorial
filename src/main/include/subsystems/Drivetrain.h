@@ -16,6 +16,8 @@ class Drivetrain : public frc2::SubsystemBase {
   // It takes a speed for the left side and a speed for the right side.
   void TankDrive(double leftSpeed, double rightSpeed);
 
+  void ButtonDrive(bool forward, bool backward, bool turnLeft, bool turnRight);
+
   /**
    * Will be called periodically whenever the CommandScheduler runs.
    */
