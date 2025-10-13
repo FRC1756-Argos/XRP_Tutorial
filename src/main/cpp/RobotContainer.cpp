@@ -14,31 +14,30 @@ RobotContainer::RobotContainer() {
 
   // Configure the button bindings
   ConfigureBindings();
+
+  m_drivetrain.SetDefaultCommand(frc2::RunCommand(
+      [this] {
+        m_drivetrain.ArcadeDrive(m_driverController.GetLeftY(), m_driverController.GetRightX());
+      },
+      {&m_drivetrain}));
 }
 
 void RobotContainer::ConfigureBindings() {
   // Configure your trigger bindings here
 
-  // Set the default command for the drivetrain.
-  // This will run whenever no other command is running on the drivetrain.
-  m_drivetrain.SetDefaultCommand(frc2::RunCommand(
-      [this] {
-        // Drive with tank style
-        // m_drivetrain.TankDrive(
-        //     -m_driverController.GetLeftY(),
-        //     -m_driverController.GetRightY());
+// Bind the LED command to the A button
+  // WhileTrue means the command runs while the button is held down
+  // When the button is released, the command will end (and turn off the LED)
+   m_driverController.A().WhileTrue(LEDOnCommand().ToPtr());
 
-                // Define the buttons
-         bool forward = m_driverController.GetHID().GetYButton();
-         bool backward = m_driverController.GetHID().GetAButton();
-         bool left = m_driverController.GetHID().GetXButton();
-         bool right = m_driverController.GetHID().GetBButton();
-        // Drive with tank style
-         m_drivetrain.ButtonDrive(forward, backward, left, right);
-      },
-      {&m_drivetrain}));
+  // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
+  frc2::Trigger([this] {
+    return m_subsystem.ExampleCondition();
+  }).OnTrue(ExampleCommand(&m_subsystem).ToPtr());
 
-  
+  // Schedule `ExampleMethodCommand` when the Xbox controller's B button is
+  // pressed, cancelling on release.
+  m_driverController.B().WhileTrue(m_subsystem.ExampleMethodCommand());
 }
 
 frc2::CommandPtr RobotContainer::GetAutonomousCommand() {
